@@ -18,6 +18,7 @@ img {max-width: 100%; height: auto}
 /* Not released yet: the primary button is a label, not a link. */
 .brew-label {margin-top: 18px; font: 600 12px/1 var(--bx-display-caps); letter-spacing: .2em; text-transform: uppercase; color: var(--bx-muted)}
 .brew {margin: 8px 0 0; width: fit-content}
+.bx-meta a {color: inherit}
 
 /* Header: transparent over the homepage hero, brushed elsewhere */
 .site-header {background: var(--bx-brush); border-bottom: 1px solid rgba(0,0,0,.25)}
