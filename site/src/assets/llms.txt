@@ -1,0 +1,21 @@
+# Exhibit A
+
+> Exhibit A is a free, source-available macOS menu bar screenshot tool (macOS 14 or later). Mark up a capture with one key per mark, a spoken or typed sentence, or the `exhibit` command and MCP server for agents. Emails, API keys and card numbers are detected and blurred so the pixels under them are gone from the exported file. No account, no telemetry; captures stay on the Mac.
+
+## Pages
+
+- [Home](https://exhibitaformac.com/): what it does, the seven marks, hotkeys, voice, the `exhibit` command for agents, privacy and FAQ.
+- [Live demo](https://exhibitaformac.com/demo/): an interactive web copy of the editor on a made-up sample screen. Press A, C, B, H, T, R or N to add marks and type instructions like "blur the emails and circle update plan". Runs in the browser only; nothing is uploaded.
+- [Privacy](https://exhibitaformac.com/privacy/): what Exhibit A keeps, sends and shows an agent.
+
+## Get it
+
+- [Download the DMG](https://github.com/coreyhaines31/exhibita/releases/latest/download/ExhibitA.dmg)
+- Homebrew: `brew install --cask coreyhaines31/tap/exhibit-a`
+- [Source on GitHub](https://github.com/coreyhaines31/exhibita) (FSL-1.1-MIT)
+
+## For agents
+
+- `exhibit targets shot.png` lists the text, emails, keys, cards, phone numbers and faces in an image as JSON, with secret values withheld.
+- `exhibit blur shot.png --kind email --kind key`, `exhibit arrow shot.png --to "Update plan"`, `exhibit say shot.png "blur the emails and circle pricing"` write a new PNG and print one JSON object.
+- `exhibit capture --window "Safari"` captures through the running app; `exhibit mcp` is a stdio MCP server over the same commands.

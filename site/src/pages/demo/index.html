@@ -1,0 +1,178 @@
+<section class="bx-hero page-hero demo-hero" aria-labelledby="demo-title">
+  <div class="bx-wrap page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Exhibit A</a></li><li aria-current="page">Live demo</li></ol></nav>
+    <p class="bx-badge"><i aria-hidden="true"></i>Live demo · Sample data</p>
+    <h1 id="demo-title">Try the editor <span>on a sample screen.</span></h1>
+    <p class="bx-lede">Press A, C, B, H, T, R or N (or tap the toolbar) to add a mark, or type what you’d say out loud. The email and API key on the sample are already blurred, the way Exhibit A finds and hides them.</p>
+  </div>
+</section>
+
+<section class="demo-stage" aria-labelledby="editor-title">
+  <div class="bx-wrap">
+    <h2 id="editor-title" class="visually-hidden">The editor</h2>
+    <div class="bx-mount stage-mount demo-mount">
+      <span class="bx-screw"></span><span class="bx-screw"></span><span class="bx-screw"></span><span class="bx-screw"></span>
+      <div class="ed" id="editor">
+        <div class="ed-bar" role="toolbar" aria-label="Marks">
+          <span class="ed-brand"><i aria-hidden="true"></i>Exhibit A</span>
+          <span class="ed-sep" aria-hidden="true"></span>
+          <button type="button" class="ed-key" data-tool="arrow" aria-pressed="false"><b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg>A</b><small>Arrow</small></button>
+          <button type="button" class="ed-key" data-tool="circle" aria-pressed="false"><b><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/></svg>C</b><small>Circle</small></button>
+          <button type="button" class="ed-key" data-tool="blur" aria-pressed="false"><b><svg viewBox="0 0 16 16" aria-hidden="true" class="fill"><path d="M2 2h4v4H2zM10 2h4v4h-4zM6 6h4v4H6zM2 10h4v4H2zM10 10h4v4h-4z"/></svg>B</b><small>Blur</small></button>
+          <button type="button" class="ed-key" data-tool="highlight" aria-pressed="false"><b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 13.5 5.5 6 13H3v-3zM2 15h12"/></svg>H</b><small>Highlight</small></button>
+          <button type="button" class="ed-key" data-tool="text" aria-pressed="false"><b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13 6 3l4 10M3.5 9.5h5M13 3v10M11.5 3h3M11.5 13h3"/></svg>T</b><small>Text</small></button>
+          <button type="button" class="ed-key" data-tool="box" aria-pressed="false"><b><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="4" width="12" height="8" rx="1.5"/></svg>R</b><small>Box</small></button>
+          <button type="button" class="ed-key" data-tool="step" aria-pressed="false"><b><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M7 6l1.5-1v6"/></svg>N</b><small>Step</small></button>
+          <button type="button" class="ed-key" data-tool="select" aria-pressed="true"><b><svg viewBox="0 0 16 16" aria-hidden="true" class="fill"><path d="M4 2v11l3-3 2 4.5 1.8-.8-2-4.4H13z"/></svg>V</b><small>Select</small></button>
+          <span class="ed-sep" aria-hidden="true"></span>
+          <span class="ed-colors" role="group" aria-label="Colour">
+            <button type="button" data-color="1" aria-label="Colour 1, red" aria-pressed="false"><i style="background:#ff3b30"></i>1</button>
+            <button type="button" data-color="2" aria-label="Colour 2, yellow" aria-pressed="false"><i style="background:#ffcc00"></i>2</button>
+            <button type="button" data-color="3" aria-label="Colour 3, blue" aria-pressed="false"><i style="background:#0a84ff"></i>3</button>
+            <button type="button" data-color="4" aria-label="Colour 4, green" aria-pressed="false"><i style="background:#34c759"></i>4</button>
+          </span>
+          <span class="ed-sep" aria-hidden="true"></span>
+          <button type="button" class="ed-key" data-action="secrets"><b><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="5" width="13" height="6" rx="2"/><circle cx="5" cy="8" r=".6"/><circle cx="8" cy="8" r=".6"/><circle cx="11" cy="8" r=".6"/></svg>⇧B</b><small>Secrets</small></button>
+          <button type="button" class="ed-key" data-action="say"><b><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="6" y="2" width="4" height="8" rx="2"/><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5V14"/></svg>D</b><small>Say</small></button>
+          <button type="button" class="ed-key" data-action="type"><b><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="4" width="13" height="8" rx="1.5"/><path d="M4 7h1M7 7h1M10 7h1M5 9.5h6"/></svg>/</b><small>Type</small></button>
+          <span class="ed-sep" aria-hidden="true"></span>
+          <button type="button" class="ed-icon" data-action="undo" aria-label="Undo (Command Z)" title="Undo ⌘Z"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3 2 6l3 3M2 6h7.5a4 4 0 0 1 0 8H7"/></svg></button>
+          <button type="button" class="ed-icon" data-action="redo" aria-label="Redo (Shift Command Z)" title="Redo ⇧⌘Z"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3l3 3-3 3M14 6H6.5a4 4 0 0 0 0 8H9"/></svg></button>
+          <button type="button" class="ed-icon ed-reset" data-action="reset">Reset</button>
+        </div>
+        <div class="ed-status">
+          <p id="ed-status" role="status" aria-live="polite"><i class="ed-light" aria-hidden="true"></i><span>Found 1 email and 1 API key and blurred them.</span></p>
+          <p class="ed-finish" aria-hidden="true"><span><kbd>⌘Z</kbd>Undo</span><span><kbd>↩</kbd>Copy &amp; close</span><span><kbd>Esc</kbd>Deselect</span></p>
+        </div>
+        <form class="ed-say" id="ed-say" autocomplete="off">
+          <label for="ed-say-input" class="ed-say-label"><kbd>/</kbd>Type what you’d say</label>
+          <input id="ed-say-input" name="instruction" type="text" placeholder="blur the emails and circle update plan" spellcheck="false" enterkeyhint="go">
+          <button type="submit" class="ed-say-go">Do it</button>
+        </form>
+        <div class="ed-screen">
+          <div class="ed-canvas" id="ed-canvas">
+            <svg id="ed-svg" viewBox="0 0 760 480" role="img" aria-labelledby="ed-svg-title" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+              <title id="ed-svg-title">A sample billing page in a made-up app called Northwind Console, with a plan card, a billing email, an API key, invoices, and Update plan and Cancel plan buttons.</title>
+              <defs>
+                <filter id="ed-frost" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+                  <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="7" result="noise"/>
+                  <feColorMatrix in="noise" type="matrix" values="0 0 0 0 .82  0 0 0 0 .82  0 0 0 0 .84  0 0 0 .55 0" result="grain"/>
+                  <feGaussianBlur in="grain" stdDeviation=".8" result="soft"/>
+                  <feComposite in="soft" in2="SourceGraphic" operator="in" result="clipped"/>
+                  <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="clipped"/></feMerge>
+                </filter>
+                <filter id="ed-shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-opacity=".3"/></filter>
+              </defs>
+              <g class="ed-sample">
+                <rect width="760" height="480" fill="#ededf2"/>
+                <rect width="760" height="40" fill="#f7f7fa"/>
+                <rect y="40" width="760" height="1" fill="#d9d9d9"/>
+                <circle cx="20" cy="20" r="6" fill="#c7c7c7"/><circle cx="40" cy="20" r="6" fill="#d1d1d1"/><circle cx="60" cy="20" r="6" fill="#dbdbdb"/>
+                <text x="380" y="25" text-anchor="middle" font-size="13" font-weight="700" fill="#737380" data-text="Northwind Console">Northwind Console</text>
+                <rect y="41" width="190" height="439" fill="#f2f2f5"/>
+                <rect x="190" y="41" width="1" height="439" fill="#dedede"/>
+                <rect x="12" y="91" width="166" height="30" rx="6" fill="#dbe6fa"/>
+                <text x="28" y="75" font-size="13" fill="#1c1c1f" data-text="General">General</text>
+                <text x="28" y="109" font-size="13" font-weight="700" fill="#1c1c1f" data-text="Billing">Billing</text>
+                <text x="28" y="143" font-size="13" fill="#1c1c1f" data-text="Team">Team</text>
+                <text x="28" y="177" font-size="13" fill="#1c1c1f" data-text="API keys">API keys</text>
+                <text x="28" y="211" font-size="13" fill="#1c1c1f" data-text="Notifications">Notifications</text>
+                <rect x="191" y="41" width="569" height="439" fill="#fff"/>
+                <text x="220" y="80" font-size="22" font-weight="700" fill="#1c1c1f" data-text="Billing">Billing</text>
+                <text x="220" y="107" font-size="13" fill="#737380" data-text="Manage your plan, payment details and invoices.">Manage your plan, payment details and invoices.</text>
+                <rect x="220.5" y="130.5" width="509" height="131" rx="10" fill="#fafafc" stroke="#e0e0e6"/>
+                <text x="240" y="157" font-size="11" fill="#737380" data-text="Current plan">Current plan</text>
+                <text x="240" y="180" font-size="17" font-weight="700" fill="#1c1c1f" data-text="Pro">Pro</text>
+                <text x="640" y="180" font-size="17" font-weight="700" fill="#1c1c1f" data-text="$49/mo">$49/mo</text>
+                <text x="240" y="207" font-size="13" fill="#1c1c1f" data-text="Renews on December 1, 2026">Renews on December 1, 2026</text>
+                <text x="240" y="229" font-size="13" fill="#737380" data-text="Includes 10 seats and priority support.">Includes 10 seats and priority support.</text>
+                <g data-text="Update plan" data-control="true"><rect x="600" y="210" width="110" height="32" rx="7" fill="#0a7aff"/><text x="655" y="231" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Update plan</text></g>
+                <text x="220" y="299" font-size="11" fill="#737380" data-text="Billing email">Billing email</text>
+                <text x="220" y="317" font-size="13" fill="#1c1c1f" data-kind="email">jordan.lee@example.com</text>
+                <text x="460" y="299" font-size="11" fill="#737380" data-text="API key">API key</text>
+                <text x="460" y="317" font-size="13" fill="#1c1c1f" data-kind="key">nw_live_7Hq2LmX9pT4vR8sK3dWzB6</text>
+                <rect x="220" y="344" width="510" height="1" fill="#e6e6e6"/>
+                <text x="220" y="374" font-size="15" font-weight="700" fill="#1c1c1f" data-text="Invoices">Invoices</text>
+                <text y="403" font-size="13" fill="#1c1c1f" data-text="Nov 1, 2026 $49.00 Paid"><tspan x="220">Nov 1, 2026</tspan><tspan x="306">$49.00</tspan><tspan x="366">Paid</tspan></text>
+                <text y="427" font-size="13" fill="#1c1c1f" data-text="Oct 1, 2026 $49.00 Paid"><tspan x="220">Oct 1, 2026</tspan><tspan x="306">$49.00</tspan><tspan x="366">Paid</tspan></text>
+                <g data-text="Cancel plan" data-control="true"><rect x="610.5" y="430.5" width="119" height="31" rx="7" fill="#fff" stroke="#c8c8cc"/><text x="670" y="451" text-anchor="middle" font-size="13" font-weight="700" fill="#1c1c1f">Cancel plan</text></g>
+              </g>
+              <g id="ed-marks"></g>
+              <g id="ed-overlay"></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="demo-caption">A web copy of the Exhibit A editor with a made-up sample screen. It runs in this page only: nothing is uploaded or saved, and this page loads no analytics. The Mac app works on your real captures.</p>
+  </div>
+</section>
+
+<section class="bx-section" id="try" aria-labelledby="try-title">
+  <div class="bx-wrap honest-grid">
+    <div>
+      <span class="bx-eyebrow">Voice, typed</span>
+      <h2 id="try-title">Say it, or type it here.</h2>
+      <p class="bx-intro">In the app you hold D and say the instruction, or press / and type it. Speech never leaves your Mac. This page has no microphone, so try the typed version: pick one below or write your own.</p>
+      <ul class="facts">
+        <li><b>Marks you can still move.</b> Everything an instruction does is an ordinary mark. Select it with V and drag it, or undo the whole batch with ⌘Z.</li>
+        <li><b>It names what it couldn’t find.</b> Ask for something that isn’t on the screen and it says so instead of guessing.</li>
+      </ul>
+    </div>
+    <div class="readings demo-examples" role="list" aria-label="Example instructions">
+      <div role="listitem"><button type="button" data-say="blur the emails and circle update plan"><code>blur the emails and circle update plan</code></button><span>The homepage example, start to finish.</span></div>
+      <div role="listitem"><button type="button" data-say="circle $49/mo and point at Update plan"><code>circle $49/mo and point at Update plan</code></button><span>A circle and an arrow, aimed at the words.</span></div>
+      <div role="listitem"><button type="button" data-say="highlight renews on december 1, 2026"><code>highlight renews on december 1, 2026</code></button><span>The whole line, highlighted.</span></div>
+      <div role="listitem"><button type="button" data-say="box current plan and number cancel plan"><code>box current plan and number cancel plan</code></button><span>A box and a numbered step.</span></div>
+      <div role="listitem"><button type="button" data-say="circle the logout link"><code>circle the logout link</code></button><span>Not on this screen, so it tells you.</span></div>
+      <div role="listitem"><button type="button" data-say="hide anything that identifies the customer"><code>hide anything that identifies the customer</code></button><span>Needs judgement: the app hands this to a local model you run.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="bx-section" id="keys" aria-labelledby="keys-title">
+  <div class="bx-wrap marks-grid">
+    <div>
+      <span class="bx-eyebrow">Keys</span>
+      <h2 id="keys-title">The same keys as the app.</h2>
+      <p class="bx-intro">Click a line of text and the mark snaps to it. Drag to draw it yourself. Every key below works on this page.</p>
+    </div>
+    <ul class="keys" aria-label="Editor keys">
+      <li><kbd>A</kbd>Arrow</li>
+      <li><kbd>C</kbd>Circle</li>
+      <li><kbd>B</kbd>Blur</li>
+      <li><kbd>H</kbd>Highlight</li>
+      <li><kbd>T</kbd>Text label</li>
+      <li><kbd>R</kbd>Box</li>
+      <li><kbd>N</kbd>Numbered step</li>
+      <li><kbd>V</kbd>Select and move</li>
+      <li><kbd>⇧B</kbd>Blur every secret</li>
+      <li><kbd>1–4</kbd>Colour</li>
+      <li><kbd>⌘Z</kbd>Undo</li>
+      <li><kbd>⌫</kbd>Delete the selected mark</li>
+    </ul>
+  </div>
+</section>
+
+<section class="bx-section get" id="install" aria-labelledby="install-title">
+  <div class="bx-wrap get-grid">
+    <div>
+      <span class="bx-eyebrow">Get Exhibit A</span>
+      <h2 id="install-title">Now try it on your own screen.</h2>
+      <p class="bx-intro">The app adds what a web page can’t: capture with a hotkey, hold D to speak, copy the finished image with Return, and the <code>exhibit</code> command for agents. Free, with no account. It needs macOS 14 Sonoma or later.</p>
+      <div class="bx-cta">
+        <a class="bx-btn" href="{{download_url}}">Download for Mac <span aria-hidden="true">↓</span></a>
+        <a class="bx-btn sec" href="/">See everything it does <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="brew-label">Or install with Homebrew</p>
+      <pre class="bx-code brew"><code>brew install --cask coreyhaines31/tap/exhibit-a</code></pre>
+    </div>
+    <div class="bx-mount get-mount" aria-hidden="true">
+      <span class="bx-screw"></span><span class="bx-screw"></span><span class="bx-screw"></span><span class="bx-screw"></span>
+      <img src="/family/exhibit.webp" alt="" width="104" height="104">
+      <span class="bx-badge"><i></i>Exhibit A</span>
+    </div>
+  </div>
+</section>
+
+<script src="/demo.js" defer></script>

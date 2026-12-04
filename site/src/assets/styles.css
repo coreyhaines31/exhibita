@@ -18,6 +18,7 @@ img {max-width: 100%; height: auto}
 /* Not released yet: the primary button is a label, not a link. */
 .brew-label {margin-top: 18px; font: 600 12px/1 var(--bx-display-caps); letter-spacing: .2em; text-transform: uppercase; color: var(--bx-muted)}
 .brew {margin: 8px 0 0; width: fit-content}
+.bx-meta a {color: inherit}
 
 /* Header: transparent over the homepage hero, brushed elsewhere */
 .site-header {background: var(--bx-brush); border-bottom: 1px solid rgba(0,0,0,.25)}
@@ -128,3 +129,66 @@ img {max-width: 100%; height: auto}
 .bx-card .bx-strip, .bx-card .bx-led {justify-self: start}
 .faq-list {margin-top: 26px}
 .stage-mount, .get-mount {grid-template-columns: minmax(0, 1fr)}
+
+/* Live demo: a web copy of the editor. The editor keeps the app's light metal in both colour schemes. */
+.visually-hidden {position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap}
+.demo-hero .page-head {padding-bottom: 36px}
+.page-head h1 span {font-weight: 300}
+.demo-stage {padding-block: 36px 56px}
+.demo-mount {padding: 22px}
+.demo-caption {margin-top: 14px; font-size: 14px; color: var(--bx-muted); text-align: center; max-width: 70ch; margin-inline: auto}
+.ed {width: 100%; border-radius: 10px; overflow: hidden; background: repeating-linear-gradient(0deg, rgba(255,255,255,.22) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px), linear-gradient(180deg, #e7e8e9, #c3c5c7); box-shadow: 0 0 0 1px rgba(0,0,0,.6); color: #161616; font-family: var(--bx-body)}
+.ed-bar {display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 10px 10px 8px}
+.ed-brand {display: inline-flex; align-items: center; gap: 8px; background: #161616; color: #e9eaea; font: 600 12px/1 var(--bx-display-caps); letter-spacing: .26em; text-transform: uppercase; padding: 10px 12px; border-radius: 3px}
+.ed-brand i {width: 7px; height: 7px; border-radius: 50%; background: #b42ee8; box-shadow: 0 0 6px #b42ee8}
+.ed-sep {width: 1px; height: 34px; background: rgba(0,0,0,.18); box-shadow: 1px 0 0 rgba(255,255,255,.5)}
+.ed button {font: inherit; color: inherit; cursor: pointer}
+.ed-key {display: grid; justify-items: center; gap: 3px; min-width: 48px; padding: 6px 5px 5px; border-radius: 6px; background: linear-gradient(#fbfbfb, #e2e3e4); border: 1px solid #a9abad; box-shadow: 0 1px 0 #fff inset, 0 1px 0 rgba(0,0,0,.18)}
+.ed-key b {display: inline-flex; align-items: center; gap: 4px; font: 700 16px/1 var(--bx-display)}
+.ed-key small {font: 600 9.5px/1 var(--bx-display-caps); letter-spacing: .08em; text-transform: uppercase}
+.ed-key svg, .ed-icon svg {width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round}
+.ed-key svg.fill {fill: currentColor; stroke: none}
+.ed-key[aria-pressed="true"] {background: #1b1b1b; color: #f2f2f2; border-color: #000; box-shadow: 0 1px 0 rgba(255,255,255,.15) inset}
+.ed-colors {display: inline-flex; gap: 2px}
+.ed-colors button {display: grid; justify-items: center; gap: 4px; padding: 4px 6px; border: 0; background: none; border-radius: 6px; font: 600 12px/1 var(--bx-display)}
+.ed-colors i {width: 13px; height: 13px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25)}
+.ed-colors button[aria-pressed="true"] {background: rgba(0,0,0,.12)}
+.ed-icon {display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 6px; background: linear-gradient(#fbfbfb, #e2e3e4); border: 1px solid #a9abad}
+.ed-reset {font: 600 11px/1 var(--bx-display-caps) !important; letter-spacing: .12em; text-transform: uppercase}
+.ed-status {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: 0 10px; padding: 8px 10px; background: #f4f4f3; border: 1.5px solid #161616; border-radius: 2px}
+.ed-status p {margin: 0}
+#ed-status {display: flex; align-items: baseline; gap: 8px; font-weight: 600; font-size: 15px; line-height: 1.35; min-height: 1.35em; flex: 1 1 320px}
+.ed-light {flex: none; width: 8px; height: 8px; border-radius: 50%; background: #2f9e4f; box-shadow: 0 0 5px #2f9e4f; transform: translateY(-1px)}
+.ed-light.ca {background: #d9921a; box-shadow: 0 0 5px #d9921a}
+.ed-finish {display: flex; flex-wrap: wrap; gap: 4px 14px; font: 600 11px/1 var(--bx-display-caps); letter-spacing: .1em; text-transform: uppercase; color: #3d3f41}
+.ed-finish span, .ed-say-label {display: inline-flex; align-items: center; gap: 6px}
+.ed kbd {display: inline-grid; place-items: center; min-width: 24px; height: 20px; padding: 0 5px; border-radius: 3px; background: #161616; color: #f2f2f2; font: 700 12px/1 var(--bx-display); letter-spacing: 0}
+.ed-say {display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 10px 10px}
+.ed-say-label {font: 600 11px/1 var(--bx-display-caps); letter-spacing: .1em; text-transform: uppercase; color: #3d3f41}
+.ed-say input {flex: 1 1 240px; min-width: 0; font: 16px/1.2 var(--bx-body); padding: 8px 10px; border-radius: 4px; border: 1px solid #a9abad; background: #fff; color: #161616}
+.ed-say input:focus {outline: 2px solid #b42ee8; outline-offset: 1px}
+.ed-say-go {padding: 9px 14px; border-radius: 4px; border: 0; background: #1b1b1b; color: #f2f2f2 !important; font: 600 14px/1 var(--bx-body) !important}
+.ed-screen {padding: clamp(10px, 3vw, 32px); display: grid; place-items: center; background: #2b2b2c; border-top: 1px solid rgba(0,0,0,.4)}
+.ed-canvas {position: relative; width: 100%; max-width: 760px}
+.ed-canvas svg {display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 3px; box-shadow: 0 8px 24px rgba(0,0,0,.45)}
+.ed-canvas[data-tool]:not([data-tool="select"]) svg {cursor: crosshair}
+.ed-canvas[data-tool="text"] svg {cursor: text}
+.ed-label-input {position: absolute; transform: translateY(-50%); width: min(220px, 60%); font: 700 16px/1.2 var(--bx-body); padding: 5px 8px; border: 2px solid #b42ee8; border-radius: 6px; background: #fff; color: #161616}
+.demo-examples button {display: block; width: 100%; text-align: left; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit}
+.demo-examples button code {font-size: 14px; background: var(--bx-field); border: 1px solid var(--bx-rule); border-radius: 4px; padding: 3px 7px; display: inline-block}
+.demo-examples button:hover code {border-color: var(--bx-ink2)}
+.demo-examples span {color: var(--bx-ink2); font-size: 15.5px}
+.hero-demo {margin-top: 12px; font-size: 15px}
+.hero-demo a {color: var(--bx-ink); font-weight: 600}
+@media (max-width: 560px) {
+  .demo-mount {padding: 10px}
+  .demo-stage {padding-block: 20px 40px}
+  .ed-bar {gap: 4px; padding: 8px 6px 6px}
+  .ed-brand, .ed-sep {display: none}
+  .ed-key {min-width: 0; flex: 1 0 40px; padding: 5px 3px 4px}
+  .ed-key b {font-size: 14px}
+  .ed-key small {font-size: 8.5px; letter-spacing: .02em}
+  .ed-finish {display: none}
+  .ed-status, .ed-say {margin-inline: 6px}
+  #ed-status {font-size: 14px}
+}
