@@ -235,7 +235,7 @@
     document.querySelectorAll('.ed-colors button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-color')) === n));
     });
-    if (selected >= 0 && marks[selected] && marks[selected].k !== 'blur') {
+    if (selected >= 0 && marks[selected] && marks[selected].k !== 'blur' && marks[selected].c !== n) {
       transact(function () { marks[selected].c = n; });
       say('Colour ' + n + ' on the selected mark.');
     } else {
