@@ -1,5 +1,5 @@
 // The /demo editor: a web copy of Exhibit A's editor on a sample screen.
-// Everything stays in this page. No network calls, no storage, no analytics.
+// The editor itself makes no network calls and stores nothing.
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';

@@ -13,7 +13,6 @@ layout = Template((source / 'layouts/base.html').read_text())
 partials = {name: (source / f'layouts/{name}.html').read_text().strip() for name in ('header', 'footer')}
 
 
-analytics = '\n  <script async src="https://tracerkit.com/t.js" data-key="tk_QRo-UQHUUCF6UMZw"></script>'
 download_url = 'https://github.com/coreyhaines31/exhibita/releases/latest/download/ExhibitA.dmg'
 
 
@@ -92,8 +91,6 @@ for page in pages:
     values['url'] = site + path.removesuffix('index.html')
     values['structured_data'] = structured_data(page, values['url'])
     values['og_image'] = site + 'og.png'
-    # Pages that promise no telemetry (the demo) leave the visit analytics tag out.
-    values['analytics'] = analytics if page.get('analytics', True) else ''
     values['content'] = fill(page['content'] if 'content' in page else (source / 'pages' / path).read_text().strip())
     target = output / path
     target.parent.mkdir(parents=True, exist_ok=True)

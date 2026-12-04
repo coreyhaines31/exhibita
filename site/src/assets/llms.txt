@@ -5,7 +5,7 @@
 ## Pages
 
 - [Home](https://exhibitaformac.com/): what it does, the seven marks, hotkeys, voice, the `exhibit` command for agents, privacy and FAQ.
-- [Live demo](https://exhibitaformac.com/demo/): an interactive web copy of the editor on a made-up sample screen. Press A, C, B, H, T, R or N to add marks and type instructions like "blur the emails and circle update plan". Runs in the browser only; nothing is uploaded.
+- [Live demo](https://exhibitaformac.com/demo/): an interactive web copy of the editor on a made-up sample screen. Press A, C, B, H, T, R or N to add marks and type instructions like "blur the emails and circle update plan". Runs in the browser, never reads your Mac and saves nothing you do.
 - [Privacy](https://exhibitaformac.com/privacy/): what Exhibit A keeps, sends and shows an agent.
 
 ## Get it
