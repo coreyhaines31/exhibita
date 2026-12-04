@@ -22,11 +22,10 @@
     "path": "demo/index.html",
     "title": "Exhibit A Live Demo: Mark Up a Sample Screenshot",
     "crumb": "Live demo",
-    "description": "Try Exhibit A in your browser: press A, C, B or H to mark up a sample screenshot, type an instruction, and watch secrets blur. Nothing is uploaded.",
+    "description": "Try Exhibit A in your browser: press A, C, B or H to mark up a sample screenshot, type an instruction, and watch secrets blur. No download needed.",
     "og_title": "Try Exhibit A in your browser",
     "og_description": "A live web copy of the Exhibit A editor on a sample screen. Press one key per mark, type what you'd say, and see the email and API key blurred.",
     "body_class": "article-page demo-page",
-    "updated": "2026-12-03",
-    "analytics": false
+    "updated": "2026-12-03"
   }
 ]
