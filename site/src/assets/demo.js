@@ -488,8 +488,7 @@
     if (added.length) transact(function () { added.forEach(function (m) { marks.push(m); }); });
     var parts = ops.map(summary).join(', ');
     parts = parts.charAt(0).toUpperCase() + parts.slice(1);
-    var line = '“' + raw.trim().replace(/[“”"]/g, '') + '” ';
-    line += parts ? parts + '.' : 'Nothing marked.';
+    var line = parts ? parts + '.' : 'Nothing marked.';
     if (missing.length) line += ' Couldn’t find: ' + missing.join(', ') + '.';
     say(line, missing.length ? 'ca' : null);
   }
@@ -523,22 +522,24 @@
   document.querySelectorAll('[data-say]').forEach(function (b) {
     b.addEventListener('click', function () {
       sayInput.value = b.getAttribute('data-say');
-      interpret(sayInput.value);
-      document.getElementById('editor').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+      sayForm.requestSubmit();
     });
   });
   sayForm.addEventListener('submit', function (e) {
     e.preventDefault();
     interpret(sayInput.value);
+    sayForm.querySelector('button').focus({preventScroll: true});
+    document.getElementById('editor').scrollIntoView({block: 'nearest'});
   });
   sayInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); sayForm.requestSubmit(); }
     if (e.key === 'Escape') { sayInput.blur(); say(HINTS[tool]); }
   });
 
   function act(action) {
     if (action === 'secrets') blurSecrets();
     if (action === 'say') voice();
-    if (action === 'type') { sayInput.focus(); say('Type an instruction, then press Return.'); }
+    if (action === 'type') { sayInput.focus(); sayInput.select(); say('Type an instruction, then press Return.'); }
     if (action === 'undo') undo();
     if (action === 'redo') redo();
     if (action === 'reset') reset();
@@ -546,6 +547,7 @@
 
   function voice() {
     sayInput.focus();
+    sayInput.select();
     say('In the app you hold D, speak, and let go; speech becomes text on your Mac. This page has no microphone, so type it instead.');
   }
 
@@ -595,10 +597,10 @@
     color = null;
     document.querySelectorAll('.ed-colors button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     setTool('select', true);
-    // As an agent's capture arrives: every detected secret already blurred.
-    secrets().forEach(function (t) { marks.push(markOn('blur', t)); });
+    sayForm.reset();
+    secrets().filter(function (t) { return t.kind === 'key'; }).forEach(function (t) { marks.push(markOn('blur', t)); });
     render();
-    say('Found ' + countKinds(secrets()) + ' and blurred them. Press A, C, B, H, T, R or N to add a mark.');
+    say('API key hidden. Try the sample or type your own instruction.');
   }
 
   function start() {

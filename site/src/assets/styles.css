@@ -15,37 +15,85 @@ img {max-width: 100%; height: auto}
 [id] {scroll-margin-top: 2rem}
 .fine {font-size: 14px; color: var(--bx-muted); line-height: 1.55; margin-top: 16px}
 .bx-btn span {line-height: 1}
-/* Not released yet: the primary button is a label, not a link. */
 .brew-label {margin-top: 18px; font: 600 12px/1 var(--bx-display-caps); letter-spacing: .2em; text-transform: uppercase; color: var(--bx-muted)}
 .brew {margin: 8px 0 0; width: fit-content}
 .bx-meta a {color: inherit}
 
-/* Header: transparent over the homepage hero, brushed elsewhere */
+/* Shared brushed header */
 .site-header {background: var(--bx-brush); border-bottom: 1px solid rgba(0,0,0,.25)}
-.home .site-header {position: absolute; inset: 0 0 auto; z-index: 5; background: none; border-bottom: 0}
+.home .site-header {border-bottom: 0}
 .site-header .bx-nav {padding-block: 14px}
 .site-header nav {margin-left: auto}
 .site-header .bx-brand {color: var(--bx-ink)}
 .header-cta {padding: 10px 16px; font-size: 14px}
 @media (max-width: 760px) {
-  .site-header nav {order: 3; width: 100%; margin-left: 0; gap: 8px 18px; font-size: 14.5px}
+  .site-header nav {order: 3; width: 100%; margin-left: 0; gap: 4px 8px; justify-content: space-between; font-size: 14px}
+  .site-header nav a {padding-block: 4px}
+  .site-header .bx-nav {row-gap: 8px; padding-bottom: 8px}
+}
+@media (max-width: 355px) {
+  .site-header nav {display: grid; grid-template-columns: repeat(3, auto)}
 }
 
 /* Hero */
-.hero .bx-hero-grid {padding-top: 104px}
-@media (max-width: 760px) { .hero .bx-hero-grid {padding-top: 132px} }
+.hero .bx-hero-grid {padding-top: 48px}
+.hero h1 span {display: block}
+@media (min-width: 881px) {
+  .hero .bx-hero-grid {grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr)}
+  .hero h1 {font-size: min(5.6vw, 66px)}
+  .hero h1 span {font-size: .81em}
+}
+@media (max-width: 760px) {
+  .hero .bx-hero-grid {padding-block: 22px 32px; gap: 24px; grid-template-columns: minmax(0, 1fr)}
+  .hero .bx-badge {letter-spacing: .16em}
+  .hero .bx-lede {font-size: 17px; margin-top: 14px}
+  .bx-cta {margin-top: 18px}
+  .bx-cta .bx-btn {padding: 14px 12px; font-size: 14px}
+}
 .stage {margin: 0; display: grid; gap: 12px; min-width: 0}
-.stage figcaption, .plate-figure figcaption {font-size: 14px; color: var(--bx-muted); text-align: center}
+.stage figcaption, .plate-figure figcaption {font-size: 14px; color: var(--bx-ink2); text-align: center; text-wrap: balance}
+.stage figcaption {font-size: 17px; font-weight: 500}
 .stage-mount {padding: 22px}
 .shot {display: block; width: 100%; border-radius: 6px}
+.compare, .sequence {display: flex; align-items: center; justify-content: space-between; width: 100%; color: #ededee}
+.compare {margin-bottom: 14px; padding-inline: 10px}
+.compare .bx-badge {background: none; color: inherit; padding: 0; letter-spacing: .14em}
+.switch:not([hidden]) {display: flex; background: #090909; padding: 3px; border-radius: 7px}
+.switch label {position: relative; padding: 7px 15px; border-radius: 4px; font: 600 14px/1 var(--bx-body)}
+.switch input {position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer}
+.switch label:hover {background: #393939}
+.switch label:has(:checked) {color: #161616; background: linear-gradient(#fff, #cecfd0)}
+.switch label:has(:focus-visible) {outline: 2px solid var(--bx-accent); outline-offset: 2px}
+.sequence {margin: 16px 0 3px; padding: 0 12px; list-style: none; font-size: 15px}
+.sequence li {display: flex; align-items: center; gap: 8px}
+.sequence kbd {min-width: 30px; padding: 6px; text-align: center; background: linear-gradient(#fff, #cecfd0); color: #171717; font: 700 16px/1 var(--bx-display); border-radius: 5px; box-shadow: 0 2px #818283}
+.stage[data-step="1"] li:first-child kbd, .stage[data-step="2"] li:nth-child(2) kbd,
+.stage[data-step="3"] li:nth-child(3) kbd, .stage[data-step="4"] li:last-child kbd {transform: translateY(2px); box-shadow: 0 0 0 2px var(--bx-accent)}
+.email {filter: blur(5px)}
+.circle {stroke-dasharray: 1; stroke-linecap: round}
+.stage[data-step="0"] .email {filter: none}
+.stage:is([data-step="0"], [data-step="1"]) .highlight {clip-path: inset(0 100% 0 0)}
+.stage:is([data-step="0"], [data-step="1"], [data-step="2"]) .circle {stroke-dashoffset: 1; stroke-linecap: butt}
+@media (prefers-reduced-motion: no-preference) {
+  .stage:not([data-step="0"]) .email {transition: filter .2s}
+  .stage:not([data-step="0"]) .highlight {clip-path: inset(0); transition: clip-path .25s}
+  .stage:not([data-step="0"]) .circle {transition: stroke-dashoffset .3s}
+}
+@media (max-width: 520px), (min-width: 881px) and (max-width: 960px) {
+  .compare {padding-inline: 6px; margin-block: 6px 10px}
+  .compare .bx-badge {font-size: 11px; letter-spacing: .08em; gap: 6px}
+  .switch label {padding: 9px 10px; font-size: 13px}
+  .sequence {font-size: 13px; padding: 0 6px; margin-block: 12px 6px}
+  .sequence li {flex-direction: column; gap: 5px; min-width: 48px}
+}
 
 /* Screenshots on a plate */
 .plate-figure {margin: 0; display: grid; gap: 12px; min-width: 0}
 .plate-figure img {display: block; width: 100%; border-radius: 8px; border: 1px solid var(--bx-rule); box-shadow: 0 2px 0 rgba(0,0,0,.12)}
 
-/* Problem */
-.problem-grid {display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: start}
-.problem-copy {display: grid; gap: 14px; color: var(--bx-ink2); font-size: 18px}
+.bx-intro a, .fine a, .prose a, .topics a, .demo-caption a {color: var(--bx-ink); font-weight: 600; text-underline-offset: 3px}
+.topics {display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 24px; font-size: 16px}
+.brew {white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; user-select: all}
 
 /* Marks */
 .marks-grid {display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 48px; align-items: center}
@@ -113,7 +161,7 @@ img {max-width: 100%; height: auto}
   .bx-family ul {grid-template-columns: repeat(5, minmax(0, 1fr))}
 }
 @media (max-width: 880px) {
-  .problem-grid, .marks-grid, .hotkeys-grid, .honest-grid, .agents-grid, .get-grid {grid-template-columns: minmax(0, 1fr); gap: 28px}
+  .marks-grid, .hotkeys-grid, .honest-grid, .agents-grid, .get-grid {grid-template-columns: minmax(0, 1fr); gap: 28px}
 }
 @media (max-width: 760px) {
   .bx-family span {display: none}
@@ -132,9 +180,11 @@ img {max-width: 100%; height: auto}
 
 /* Live demo: a web copy of the editor. The editor keeps the app's light metal in both colour schemes. */
 .visually-hidden {position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap}
-.demo-hero .page-head {padding-bottom: 36px}
+.demo-hero .page-head {padding-block: 22px}
+.demo-hero h1 {font-size: clamp(32px, 5vw, 52px); margin-top: 10px}
+.demo-hero .bx-lede {max-width: none; margin-top: 10px; font-size: 17px}
 .page-head h1 span {font-weight: 300}
-.demo-stage {padding-block: 36px 56px}
+.demo-stage {padding-block: 24px 56px}
 .demo-mount {padding: 22px}
 .demo-caption {margin-top: 14px; font-size: 14px; color: var(--bx-muted); text-align: center; max-width: 70ch; margin-inline: auto}
 .ed {width: 100%; border-radius: 10px; overflow: hidden; background: repeating-linear-gradient(0deg, rgba(255,255,255,.22) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px), linear-gradient(180deg, #e7e8e9, #c3c5c7); box-shadow: 0 0 0 1px rgba(0,0,0,.6); color: #161616; font-family: var(--bx-body)}
@@ -165,8 +215,11 @@ img {max-width: 100%; height: auto}
 .ed kbd {display: inline-grid; place-items: center; min-width: 24px; height: 20px; padding: 0 5px; border-radius: 3px; background: #161616; color: #f2f2f2; font: 700 12px/1 var(--bx-display); letter-spacing: 0}
 .ed-say {display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 10px 10px}
 .ed-say-label {font: 600 11px/1 var(--bx-display-caps); letter-spacing: .1em; text-transform: uppercase; color: #3d3f41}
-.ed-say input {flex: 1 1 240px; min-width: 0; font: 16px/1.2 var(--bx-body); padding: 8px 10px; border-radius: 4px; border: 1px solid #a9abad; background: #fff; color: #161616}
-.ed-say input:focus {outline: 2px solid #b42ee8; outline-offset: 1px}
+.ed-say textarea {flex: 1; min-width: 0; font: 16px/1.25 var(--bx-body); padding: 8px 10px; border-radius: 4px; border: 1px solid #a9abad; background: #fff; color: #161616; resize: vertical; field-sizing: content}
+.ed-say textarea:focus {outline: 2px solid var(--bx-accent); outline-offset: 1px}
+.ed button:hover {filter: brightness(.94)}
+.ed button:focus-visible {outline-offset: 1px}
+#ed-status span {overflow-wrap: anywhere}
 .ed-say-go {padding: 9px 14px; border-radius: 4px; border: 0; background: #1b1b1b; color: #f2f2f2 !important; font: 600 14px/1 var(--bx-body) !important}
 .ed-screen {padding: clamp(10px, 3vw, 32px); display: grid; place-items: center; background: #2b2b2c; border-top: 1px solid rgba(0,0,0,.4)}
 .ed-canvas {position: relative; width: 100%; max-width: 760px}
@@ -178,10 +231,18 @@ img {max-width: 100%; height: auto}
 .demo-examples button code {font-size: 14px; background: var(--bx-field); border: 1px solid var(--bx-rule); border-radius: 4px; padding: 3px 7px; display: inline-block}
 .demo-examples button:hover code {border-color: var(--bx-ink2)}
 .demo-examples span {color: var(--bx-ink2); font-size: 15.5px}
-.hero-demo {margin-top: 12px; font-size: 15px}
-.hero-demo a {color: var(--bx-ink); font-weight: 600}
+@media (max-width: 900px) {
+  .ed-say-label {width: 100%}
+  .ed-say textarea {min-height: 58px}
+}
 @media (max-width: 560px) {
-  .demo-mount {padding: 10px}
+  .demo-stage > .bx-wrap {padding-inline: 10px}
+  .demo-mount {padding: 8px}
+  .demo-mount .bx-screw {display: none}
+  .ed-say textarea {min-height: 78px}
+  .ed-say-go {min-height: 44px}
+  .demo-hero .page-head {padding-block: 16px}
+  .page-head {padding-block: 24px}
   .demo-stage {padding-block: 20px 40px}
   .ed-bar {gap: 4px; padding: 8px 6px 6px}
   .ed-brand, .ed-sep {display: none}

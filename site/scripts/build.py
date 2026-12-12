@@ -33,7 +33,7 @@ app = {
     'operatingSystem': 'macOS 14 or later',
     'license': 'https://fsl.software/FSL-1.1-MIT.template.md',
     'image': site + 'og.png',
-    'downloadUrl': 'https://github.com/coreyhaines31/exhibita/releases/latest',
+    'downloadUrl': download_url,
     'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
 }
 
