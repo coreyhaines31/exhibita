@@ -6,7 +6,7 @@
     "og_title": "Exhibit A: mark up a screenshot in a few keystrokes",
     "og_description": "Seven marks on seven keys, plain-spoken instructions, and an exhibit command and MCP server for agents. Secrets blur for good. Free for macOS 14 or later.",
     "body_class": "home",
-    "updated": "2026-11-18"
+    "updated": "2026-12-12"
   },
   {
     "path": "privacy/index.html",
@@ -16,7 +16,7 @@
     "og_title": "Exhibit A privacy",
     "og_description": "Captures stay on your Mac, exports are flat pixels, and agents get secrets blurred. No telemetry, no analytics, no account.",
     "body_class": "article-page",
-    "updated": "2026-11-18"
+    "updated": "2026-12-12"
   },
   {
     "path": "demo/index.html",
@@ -26,6 +26,6 @@
     "og_title": "Try Exhibit A in your browser",
     "og_description": "A live web copy of the Exhibit A editor on a sample screen. Press one key per mark, type what you'd say, and see the email and API key blurred.",
     "body_class": "article-page demo-page",
-    "updated": "2026-12-03"
+    "updated": "2026-12-12"
   }
 ]

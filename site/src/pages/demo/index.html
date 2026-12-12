@@ -1,9 +1,8 @@
 <section class="bx-hero page-hero demo-hero" aria-labelledby="demo-title">
   <div class="bx-wrap page-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Exhibit A</a></li><li aria-current="page">Live demo</li></ol></nav>
     <p class="bx-badge"><i aria-hidden="true"></i>Live demo · Sample data</p>
-    <h1 id="demo-title">Try the editor <span>on a sample screen.</span></h1>
-    <p class="bx-lede">Press A, C, B, H, T, R or N (or tap the toolbar) to add a mark, or type what you’d say out loud. The email and API key on the sample are already blurred, the way Exhibit A finds and hides them.</p>
+    <h1 id="demo-title">One sentence. <span>Three marks.</span></h1>
+    <p class="bx-lede">Choose Apply to run the sentence below, or press C and click a price to circle it.</p>
   </div>
 </section>
 
@@ -41,13 +40,13 @@
           <button type="button" class="ed-icon ed-reset" data-action="reset">Reset</button>
         </div>
         <div class="ed-status">
-          <p id="ed-status" role="status" aria-live="polite"><i class="ed-light" aria-hidden="true"></i><span>Found 1 email and 1 API key and blurred them.</span></p>
-          <p class="ed-finish" aria-hidden="true"><span><kbd>⌘Z</kbd>Undo</span><span><kbd>↩</kbd>Copy &amp; close</span><span><kbd>Esc</kbd>Deselect</span></p>
+          <p id="ed-status" role="status"><i class="ed-light" aria-hidden="true"></i><span>Enable JavaScript to try the sample.</span></p>
+          <p class="ed-finish" aria-hidden="true"><span><kbd>⌘Z</kbd>Undo</span><span><kbd>Esc</kbd>Deselect</span></p>
         </div>
         <form class="ed-say" id="ed-say" autocomplete="off">
           <label for="ed-say-input" class="ed-say-label"><kbd>/</kbd>Type what you’d say</label>
-          <input id="ed-say-input" name="instruction" type="text" placeholder="blur the emails and circle update plan" spellcheck="false" enterkeyhint="go">
-          <button type="submit" class="ed-say-go">Do it</button>
+          <textarea id="ed-say-input" rows="1" required spellcheck="false" enterkeyhint="go">Blur the email, highlight December 1 and circle Update plan.</textarea>
+          <button type="submit" class="ed-say-go">Apply</button>
         </form>
         <div class="ed-screen">
           <div class="ed-canvas" id="ed-canvas">
@@ -104,7 +103,7 @@
         </div>
       </div>
     </div>
-    <p class="demo-caption">A web copy of the Exhibit A editor with a made-up sample screen. It never reads your Mac and saves nothing you do. The Mac app works on your real captures.</p>
+    <p class="demo-caption">This sample uses no microphone or clipboard. On your Mac, hold D to speak and press Return to copy the finished PNG. <a href="#install">Get Exhibit A →</a></p>
   </div>
 </section>
 
@@ -120,7 +119,7 @@
       </ul>
     </div>
     <div class="readings demo-examples" role="list" aria-label="Example instructions">
-      <div role="listitem"><button type="button" data-say="blur the emails and circle update plan"><code>blur the emails and circle update plan</code></button><span>The homepage example, start to finish.</span></div>
+      <div role="listitem"><button type="button" data-say="blur the email, highlight December 1 and circle Update plan"><code>blur the email, highlight December 1 and circle Update plan</code></button><span>The homepage example, start to finish.</span></div>
       <div role="listitem"><button type="button" data-say="circle $49/mo and point at Update plan"><code>circle $49/mo and point at Update plan</code></button><span>A circle and an arrow, aimed at the words.</span></div>
       <div role="listitem"><button type="button" data-say="highlight renews on december 1, 2026"><code>highlight renews on december 1, 2026</code></button><span>The whole line, highlighted.</span></div>
       <div role="listitem"><button type="button" data-say="box current plan and number cancel plan"><code>box current plan and number cancel plan</code></button><span>A box and a numbered step.</span></div>

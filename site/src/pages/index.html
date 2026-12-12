@@ -3,49 +3,59 @@
     <div class="hero-copy">
       <p class="bx-badge"><i aria-hidden="true"></i>Free · Source available · macOS 14+</p>
       <h1 id="hero-title">Mark up a screenshot <span>in a few keystrokes.</span></h1>
-      <p class="bx-lede">Exhibit A is a menu bar screenshot tool. Press one key per mark, say what you want changed, or let an agent do it with one command. Emails, keys and card numbers blur so the pixels underneath are gone from the file.</p>
+      <p class="bx-lede">Capture part of your screen. Press one key per tool or hold D and say what to mark. Hit Return to copy a PNG you can paste into a message.</p>
       <div class="bx-cta">
         <a class="bx-btn" href="{{download_url}}">Download for Mac <span aria-hidden="true">↓</span></a>
         <a class="bx-btn sec" href="https://github.com/coreyhaines31/exhibita">View source <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="brew-label">Or install with Homebrew</p>
-      <pre class="bx-code brew"><code>brew install --cask coreyhaines31/tap/exhibit-a</code></pre>
-      <p class="bx-meta">Source on <a href="https://github.com/coreyhaines31/exhibita">GitHub</a> · Free with no account · Captures stay on your Mac · macOS 14 Sonoma or later</p>
+      <p class="bx-meta">No account · Captures stay on your Mac · <a href="#install">Homebrew</a></p>
     </div>
     <figure class="stage" aria-labelledby="stage-caption">
       <div class="bx-mount stage-mount">
         <span class="bx-screw"></span><span class="bx-screw"></span><span class="bx-screw"></span><span class="bx-screw"></span>
-        <picture>
-          <source srcset="/shots/editor-applied-dark.webp" media="(prefers-color-scheme: dark)">
-          <img class="shot" src="/shots/editor-applied-light.webp" alt="The Exhibit A editor: a metal toolbar with one key per mark, a status line reading Blurred 1 email, circled Update plan, and a billing page with the email blurred and the Update plan button circled in red." width="1200" height="700">
-        </picture>
+        <div class="compare">
+          <span class="bx-badge"><i aria-hidden="true"></i><span id="result">Ready to paste</span></span>
+          <div class="switch" role="radiogroup" aria-label="Compare the sample screenshot" hidden>
+            <label><input type="radio" name="sample" value="before">Before</label>
+            <label><input type="radio" name="sample" value="after" checked>After</label>
+          </div>
+        </div>
+        <svg class="shot" viewBox="0 0 520 284" role="img" aria-labelledby="sample-title" font-family="-apple-system, BlinkMacSystemFont, Arial, sans-serif" fill="#1c1c1f">
+          <title id="sample-title">Sample billing screen: blur the email, highlight the renewal date and circle Update plan.</title>
+          <rect width="520" height="284" fill="white"/>
+          <rect width="520" height="38" fill="#ededf1"/>
+          <g fill="#bfc0c5"><circle cx="19" cy="19" r="5"/><circle cx="36" cy="19" r="5"/><circle cx="53" cy="19" r="5"/></g>
+          <text x="260" y="24" font-size="14" text-anchor="middle" fill="#585860">Northwind Console</text>
+          <text x="24" y="78" font-size="25" font-weight="700">Billing</text>
+          <rect x="24" y="96" width="472" height="101" rx="10" fill="#f8f8fa" stroke="#dddde3"/>
+          <text x="42" y="132" font-size="20" font-weight="700">Pro · $49/mo</text>
+          <rect class="highlight" x="39" y="149" width="232" height="23" fill="#ffe568"/>
+          <text x="42" y="166" font-size="16" textLength="225" lengthAdjust="spacingAndGlyphs">Renews on December 1, 2026</text>
+          <rect x="338" y="126" width="132" height="40" rx="8" fill="#0875ed"/>
+          <text x="404" y="152" font-size="16" font-weight="700" fill="white" text-anchor="middle">Update plan</text>
+          <ellipse class="circle" cx="404" cy="146" rx="88" ry="40" fill="none" stroke="#ff3b30" stroke-width="3.5" pathLength="1"/>
+          <text x="25" y="228" fill="#62626c" font-size="14">Billing email</text>
+          <text class="email" x="25" y="254" font-size="17">jordan.lee@example.com</text>
+        </svg>
+        <ol class="sequence" aria-label="Keys in the Mac app">
+          <li><kbd>B</kbd> Blur</li><li><kbd>H</kbd> Highlight</li><li><kbd>C</kbd> Circle</li><li><kbd>↩</kbd> Copy</li>
+        </ol>
       </div>
-      <figcaption id="stage-caption">The editor after “blur the emails and circle update plan”, rendered from the app’s code on a sample screen.</figcaption>
+      <figcaption id="stage-caption">“Blur the email, highlight December 1 and circle Update plan.”</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="bx-section problem" id="problem" aria-labelledby="problem-title">
-  <div class="bx-wrap problem-grid">
-    <div>
-      <span class="bx-eyebrow">The problem</span>
-      <h2 id="problem-title">Pointing at one thing takes too many clicks.</h2>
-    </div>
-    <div class="problem-copy">
-      <p>Take the screenshot, click the thumbnail, open Markup, hunt the toolbar for a shape. There’s still no quick way to hide an email before you send it.</p>
-      <p>Exhibit A opens the capture in place with every tool on one key, finds the text and the secrets in it, and copies the finished image when you press Return.</p>
-    </div>
-  </div>
-</section>
+<script src="/walkthrough.js" defer></script>
 
 <section class="bx-section" id="how" aria-labelledby="how-title">
   <div class="bx-wrap">
-    <span class="bx-eyebrow">What it does</span>
-    <h2 id="how-title">Capture, mark, copy.</h2>
-    <p class="bx-intro">Every capture is one document: the image, the text and secrets found in it, and your marks. Hand, voice and the command line all write the same marks, and one renderer draws them.</p>
+    <span class="bx-eyebrow">Capture, mark, copy</span>
+    <h2 id="how-title">Three ways to mark the same screenshot.</h2>
+    <p class="bx-intro"><a href="/demo/">Try the sample in your browser →</a> No download or microphone needed.</p>
     <div class="bx-grid">
       <article class="bx-card"><span class="bx-led">By hand</span><h3>One key per mark</h3><p>A for an arrow, C for a circle, B for blur. Click a line of text and the mark snaps to it. ⇧B blurs every detected secret at once.</p></article>
-      <article class="bx-card"><span class="bx-led">By voice</span><h3>Hold D and say it</h3><p>“Blur the emails and circle pricing.” Speech becomes text on your Mac, and the marks appear where you can still move them.</p></article>
+      <article class="bx-card"><span class="bx-led">By voice</span><h3>Hold D and say it</h3><p>“Blur the email and circle Update plan.” Your Mac turns speech into text. Move any mark or undo the whole sentence with ⌘Z.</p></article>
       <article class="bx-card"><span class="bx-led">By agent</span><h3>One command</h3><p>An agent runs <code>exhibit</code> on a capture or any image file and gets back a finished PNG and a JSON report.</p></article>
     </div>
   </div>
@@ -71,7 +81,7 @@
         <li><kbd>↩</kbd>Copy and close</li>
         <li><kbd>Esc</kbd>Close, kept in history</li>
       </ul>
-      <p class="fine">Blur one email and point at a button: hotkey, drag, B, click, A, drag, ↩.</p>
+      <p class="fine"><a href="/demo/">Try the keys in the live demo →</a></p>
     </div>
     <figure class="plate-figure">
       <img src="/shots/all-marks.webp" alt="A sample billing page with all seven marks: two numbered steps, a box, a caption reading Click here with an arrow to Update plan, a circle around the price, a yellow highlight, a text label and blurred email and API key." width="1140" height="720" loading="lazy">
@@ -190,7 +200,7 @@ exhibit mcp</code></pre>
   <div class="bx-wrap get-grid">
     <div>
       <span class="bx-eyebrow">Get Exhibit A</span>
-      <h2 id="install-title">Press the hotkey. Mark it. Press Return.</h2>
+      <h2 id="install-title">Download Exhibit A for Mac.</h2>
       <p class="bx-intro">Free, with no account and no subscription. It needs macOS 14 Sonoma or later. Open the DMG and drag Exhibit A to Applications, or install it with Homebrew.</p>
       <div class="bx-cta">
         <a class="bx-btn" href="{{download_url}}">Download for Mac <span aria-hidden="true">↓</span></a>
