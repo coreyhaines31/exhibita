@@ -27,5 +27,15 @@
     "og_description": "A live web copy of the Exhibit A editor on a sample screen. Press one key per mark, type what you'd say, and see the email and API key blurred.",
     "body_class": "article-page demo-page",
     "updated": "2026-12-12"
+  },
+  {
+    "path": "about/index.html",
+    "title": "About Exhibit A: the free Mac app by Corey Haines",
+    "crumb": "About",
+    "description": "Why Corey Haines built Exhibit A, the free Mac app for marking up a screenshot in a few keystrokes, and the other free Mac apps he makes.",
+    "og_title": "About Exhibit A and Corey Haines",
+    "og_description": "Why Corey Haines built Exhibit A, the free Mac app for marking up a screenshot in a few keystrokes, and the other free Mac apps he makes.",
+    "body_class": "article-page",
+    "updated": "2026-12-12"
   }
 ]
